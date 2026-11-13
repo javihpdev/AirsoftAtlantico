@@ -119,7 +119,7 @@
 			stroke-linejoin="round"
 		/>
 	</svg>
-	<span>Desliza para ver más eventos</span>
+	<span class="text-3xl text-black">Desliza para ver más eventos</span>
 </p>
 
 

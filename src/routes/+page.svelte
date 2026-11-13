@@ -36,7 +36,7 @@
     <!-- Hero con parallax -->
     <div class="w-full h-screen relative overflow-hidden bg-gray-900">
         <img
-            src="images/galleryImages/_M1A3364.avif"
+            src="/images/galleryImages/MiradorMazape/_M1A3364.avif"
             alt="foto inicio"
             fetchpriority="high"
             class="absolute top-1/2 left-1/2 min-w-full min-h-full object-cover"
@@ -63,7 +63,7 @@
     <!-- ANCHOR: Descomentar cuando este el campo disponible -->
     <!-- <section class="relative flex w-full overflow-hidden justify-center items-center min-h-[500px]">
         <img
-            src="images/galleryImages/_M1A3535.avif"
+            src="/images/galleryImages/MiradorMazape/_M1A3535.avif"
             alt="foto presentación"
             class="absolute inset-0 min-w-full min-h-full object-cover brightness-[0.35]"
         />
@@ -133,6 +133,5 @@
        <ArrowUpIcon />
     </button>
 {/if}
-
 
 

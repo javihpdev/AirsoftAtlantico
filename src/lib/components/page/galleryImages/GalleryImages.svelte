@@ -1,83 +1,248 @@
 <script lang="ts">
 	import { images } from './GalleryImages.svelte.js';
 
-	let selectedImage = $state(null as string | null);
-	let visibleImages = $state(10); // Mostrar solo 10 inicialmente
+	const initialImages = 8;
+	const miradorImages = $derived(images.filter((image) => image.includes('/MiradorMazape/')));
+	const distritoImages = $derived(images.filter((image) => image.includes('/distrito/')));
 
-	function loadMore() {
-		visibleImages += 10;
-	}
+	let selectedImage = $state<string | null>(null);
+	let selectedLocation = $state('');
+	let visibleMiradorImages = $state(initialImages);
+	let visibleDistritoImages = $state(initialImages);
 
-	function loadLess() {
-		visibleImages = 10;
-		window.location.href='/#galleryImages';
-	}
-
-	function openImage(image: string) {
+	function openImage(image: string, location: string) {
 		selectedImage = image;
+		selectedLocation = location;
 	}
 
 	function closeImage() {
 		selectedImage = null;
 	}
+
+	function handleModalKeydown(event: KeyboardEvent) {
+		if (event.key === 'Escape') closeImage();
+	}
 </script>
 
-<div class="flex w-full max-w-full scroll-mt-32 flex-col items-center justify-center p-8">
-	<h2 class="max-w-[85%] text-center text-4xl font-bold">GALERÍA DE IMÁGENES</h2>
-	<p class="mt-2 max-w-[85%] text-center text-gray-600">Imágenes de las partidas en RAID</p>
-	<div class="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-		{#each images.slice(0, visibleImages) as photo, index}
-			<button
-				onclick={() => openImage(photo)}
-				class="group aspect-square cursor-pointer overflow-hidden rounded-lg bg-gray-200 shadow-md transition-all duration-300 hover:shadow-xl"
-			>
-				<img
-					src={photo}
-					alt="Airsoft Atlántico {index + 1}"
-					class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-					loading="lazy"
-				/>
-			</button>
-		{/each}
-	</div>
+<svelte:window onkeydown={handleModalKeydown} />
 
-	{#if visibleImages < images.length}
-		<div class="mt-8 flex justify-center">
-			<button
-				onclick={loadMore}
-				class="cursor-pointer rounded-lg bg-[#00ACC9] px-6 py-3 text-white transition-all duration-600 hover:scale-105 hover:bg-gray-800"
+<div class="mx-auto flex w-full max-w-7xl flex-col px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+	<header class="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
+		<p class="text-sm font-bold tracking-[0.3em] text-[#00ACC9] uppercase">Nuestros encuentros</p>
+		<h2 class="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+			Galería de imágenes
+		</h2>
+		<p class="mx-auto mt-4 max-w-xl text-base text-gray-600 sm:text-lg">
+			Revive las partidas y descubre los momentos de cada jornada.
+		</p>
+
+		<nav aria-label="Ir a una galería" class="mt-7 flex flex-wrap justify-center gap-3">
+			<a
+				href="#galeria-mirador-mazape"
+				class="rounded-full border border-gray-200 px-5 py-2 text-sm font-semibold text-gray-700 transition hover:border-[#00ACC9] hover:text-[#008ba3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
 			>
-				Cargar más imágenes ({images.length - visibleImages} restantes)
-			</button>
-		</div>
-	{/if}
-	{#if visibleImages > images.length}
-		<div class="mt-8 flex justify-center">
-			<button
-				onclick={loadLess}
-				class="cursor-pointer rounded-lg bg-[#00ACC9] px-6 py-3 text-white transition-all duration-600 hover:scale-105 hover:bg-gray-800"
+				Mirador Mazape
+				<span class="ml-1 text-gray-400">({miradorImages.length})</span>
+			</a>
+			<a
+				href="#galeria-distrito"
+				class="rounded-full border border-gray-200 px-5 py-2 text-sm font-semibold text-gray-700 transition hover:border-[#00ACC9] hover:text-[#008ba3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
 			>
-				Ocultar imágenes
-			</button>
+				Distrito
+				<span class="ml-1 text-gray-400">({distritoImages.length})</span>
+			</a>
+		</nav>
+	</header>
+
+	<section id="galeria-mirador-mazape" aria-labelledby="titulo-mirador-mazape" class="scroll-mt-24">
+		<div
+			class="mb-6 flex flex-col gap-3 border-b border-gray-200 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+		>
+			<div>
+				<p class="text-xs font-bold tracking-[0.25em] text-[#00ACC9] uppercase">01 / Tenerife</p>
+				<h3 id="titulo-mirador-mazape" class="mt-1 text-2xl font-bold text-gray-900 sm:text-3xl">
+					Mirador Mazape
+				</h3>
+				<p class="mt-1 text-sm text-gray-600 sm:text-base">
+					Momentos de nuestras partidas en el mirador.
+				</p>
+			</div>
+			<p class="text-sm font-medium text-gray-500">
+				{miradorImages.length}
+				{miradorImages.length === 1 ? 'fotografía' : 'fotografías'}
+			</p>
 		</div>
-	{/if}
+
+		<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+			{#each miradorImages.slice(0, visibleMiradorImages) as photo, index (photo)}
+				<button
+					type="button"
+					onclick={() => openImage(photo, 'Mirador Mazape')}
+					aria-label="Ampliar foto {index + 1} de Mirador Mazape"
+					class="group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-xl bg-gray-100 shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00ACC9]"
+				>
+					<img
+						src={photo}
+						alt="Partida de Airsoft en Mirador Mazape, foto {index + 1}"
+						class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+						loading="lazy"
+						decoding="async"
+					/>
+					<span
+						class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+					></span>
+					<span
+						class="pointer-events-none absolute right-3 bottom-3 left-3 text-left text-xs font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+					>
+						Mirador Mazape · {String(index + 1).padStart(2, '0')}
+					</span>
+				</button>
+			{/each}
+		</div>
+
+		{#if miradorImages.length > initialImages}
+			<div class="mt-7 flex justify-center">
+				{#if visibleMiradorImages < miradorImages.length}
+					<button
+						type="button"
+						onclick={() =>
+							(visibleMiradorImages = Math.min(
+								visibleMiradorImages + initialImages,
+								miradorImages.length
+							))}
+						class="rounded-full bg-gray-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#008ba3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
+					>
+						Cargar más fotos
+						<span class="ml-1 text-gray-300"
+							>({miradorImages.length - visibleMiradorImages} restantes)</span
+						>
+					</button>
+				{:else}
+					<button
+						type="button"
+						onclick={() => (visibleMiradorImages = initialImages)}
+						class="rounded-full border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 transition hover:border-gray-900 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
+					>
+						Mostrar menos
+					</button>
+				{/if}
+			</div>
+		{/if}
+	</section>
+
+	<section
+		id="galeria-distrito"
+		aria-labelledby="titulo-distrito"
+		class="mt-16 scroll-mt-24 border-t border-gray-200 pt-12 sm:mt-20 sm:pt-16"
+	>
+		<div
+			class="mb-6 flex flex-col gap-3 border-b border-gray-200 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+		>
+			<div>
+				<p class="text-xs font-bold tracking-[0.25em] text-[#00ACC9] uppercase">02 / Tenerife</p>
+				<h3 id="titulo-distrito" class="mt-1 text-2xl font-bold text-gray-900 sm:text-3xl">
+					Distrito
+				</h3>
+				<p class="mt-1 text-sm text-gray-600 sm:text-base">
+					La acción y los mejores momentos en Distrito.
+				</p>
+			</div>
+			<p class="text-sm font-medium text-gray-500">
+				{distritoImages.length}
+				{distritoImages.length === 1 ? 'fotografía' : 'fotografías'}
+			</p>
+		</div>
+
+		<div class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+			{#each distritoImages.slice(0, visibleDistritoImages) as photo, index (photo)}
+				<button
+					type="button"
+					onclick={() => openImage(photo, 'Distrito')}
+					aria-label="Ampliar foto {index + 1} de Distrito"
+					class="group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-xl bg-gray-100 shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00ACC9]"
+				>
+					<img
+						src={photo}
+						alt="Partida de Airsoft en Distrito, foto {index + 1}"
+						class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+						loading="lazy"
+						decoding="async"
+					/>
+					<span
+						class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+					></span>
+					<span
+						class="pointer-events-none absolute right-3 bottom-3 left-3 text-left text-xs font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+					>
+						Distrito · {String(index + 1).padStart(2, '0')}
+					</span>
+				</button>
+			{/each}
+		</div>
+
+		{#if distritoImages.length > initialImages}
+			<div class="mt-7 flex justify-center">
+				{#if visibleDistritoImages < distritoImages.length}
+					<button
+						type="button"
+						onclick={() =>
+							(visibleDistritoImages = Math.min(
+								visibleDistritoImages + initialImages,
+								distritoImages.length
+							))}
+						class="rounded-full bg-gray-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#008ba3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
+					>
+						Cargar más fotos
+						<span class="ml-1 text-gray-300"
+							>({distritoImages.length - visibleDistritoImages} restantes)</span
+						>
+					</button>
+				{:else}
+					<button
+						type="button"
+						onclick={() => (visibleDistritoImages = initialImages)}
+						class="rounded-full border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 transition hover:border-gray-900 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
+					>
+						Mostrar menos
+					</button>
+				{/if}
+			</div>
+		{/if}
+	</section>
 </div>
 
-<!-- Modal para ver imagen completa -->
 {#if selectedImage}
 	<div
-		class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
-		onclick={closeImage}
-		onkeypress={(e) => e.key === 'Escape' && closeImage()}
-		role="button"
-		tabindex="0"
+		class="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8"
+		role="presentation"
 	>
 		<button
-			class="absolute top-4 right-4 z-10 text-4xl text-white hover:text-gray-300"
+			type="button"
+			class="absolute inset-0 h-full w-full cursor-zoom-out"
+			aria-label="Cerrar imagen ampliada"
 			onclick={closeImage}
+		></button>
+		<div
+			role="dialog"
+			aria-modal="true"
+			aria-label="Imagen ampliada de {selectedLocation}"
+			class="relative z-10 flex max-h-full max-w-full flex-col items-center"
+			tabindex="-1"
 		>
-			×
-		</button>
-		<img src={selectedImage} alt="Imagen ampliada" class="max-h-full max-w-full" />
+			<button
+				type="button"
+				class="absolute -top-11 right-0 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-2xl text-white transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:top-0 sm:-right-12"
+				onclick={closeImage}
+				aria-label="Cerrar imagen ampliada"
+			>
+				&times;
+			</button>
+			<img
+				src={selectedImage}
+				alt="Partida de Airsoft en {selectedLocation}"
+				class="max-h-[80vh] max-w-full rounded-lg object-contain shadow-2xl"
+			/>
+			<p class="mt-3 text-sm font-medium text-white/80">{selectedLocation}</p>
+		</div>
 	</div>
 {/if}

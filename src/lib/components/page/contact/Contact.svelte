@@ -97,7 +97,7 @@
 	class="relative flex w-full max-w-full flex-col justify-center gap-5 overflow-hidden p-10 md:flex-row"
 >
 	<img
-		src="images/galleryImages/_14A1029.avif"
+		src="/images/galleryImages/MiradorMazape/_14A1029.avif"
 		alt="foto Contacto"
 		class="absolute bottom-0 left-0 min-h-full w-full min-w-full object-cover"
 	/>
