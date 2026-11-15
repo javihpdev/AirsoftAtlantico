@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { Component } from 'svelte';
 	import CardEvents from '../cardEvents/cardEvents.svelte';
-
+	
 	type Event = {
 		title: string;
 		description: string;
@@ -11,8 +11,8 @@
 		year: string;
 		location: string;
 		img: string;
-		typeEvent: string;
 		iconGameMode: Component;
+		galleryImagesSelected?: string;
 	};
 
 	let { events }: { events: Event[] } = $props();

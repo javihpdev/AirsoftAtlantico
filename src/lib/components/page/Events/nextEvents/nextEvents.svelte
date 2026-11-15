@@ -14,7 +14,7 @@
 			year: '2026',
 			location: 'Arico',
 			img: '/images/galleryImages/MiradorMazape/_M1A3381.avif',
-			typeEvent: 'Próximo Evento'
+			galleryImagesSelected: '#galeria-mirador-mazape',
 		},
 
 		{
@@ -28,7 +28,7 @@
 			year: '2026',
 			location: 'EL SAUZAL',
 			img: '/images/events/lastround.png',
-			typeEvent: 'Próximo Evento'
+			galleryImagesSelected: '#galeria-distrito',
 		},
 
 		{
@@ -42,7 +42,6 @@
 			year: '2026',
 			location: 'EL SAUZAL',
 			img: '/images/events/advancewarfare.png',
-			typeEvent: 'Próximo Evento'
 		},
 		
 	];

@@ -1,5 +1,6 @@
 <script lang="ts">
-	import NewEvent from '$lib/components/icons/NewEvent.svelte';
+	import Link from '$lib/components/common/form/Link.svelte';
+	import NewEventIcon from '$lib/components/icons/NewEventIcon.svelte';
 	import CalendarIcon from '../../../icons/Calendar.svelte';
 	import LocationIcon from '../../../icons/Location.svelte';
 	import type { Component } from 'svelte';
@@ -13,7 +14,7 @@
 		location?: string;
 		img?: string;
 		iconGameMode?: Component;
-		typeEvent?: string;
+		galleryImagesSelected?: string;
 	};
 
 	let {
@@ -25,9 +26,44 @@
 		year,
 		location,
 		img,
-		typeEvent,
-		iconGameMode: IconGameMode
+		iconGameMode: IconGameMode,
+		galleryImagesSelected
 	}: Props = $props();
+
+	let currentDate = new Date();
+
+	function isPreviousEvent({
+		day,
+		month,
+		year
+	}: {
+		day?: string;
+		month?: string;
+		year?: string;
+	}): boolean {
+		const months = [
+			'JAN',
+			'FEB',
+			'MAR',
+			'APR',
+			'MAY',
+			'JUN',
+			'JUL',
+			'AUG',
+			'SEP',
+			'OCT',
+			'NOV',
+			'DEC'
+		];
+		const monthIndex = months.indexOf(month?.toUpperCase() ?? '');
+		if (monthIndex === -1 || !day || !year) return false;
+
+		const eventDate = new Date(Number(year), monthIndex, Number(day));
+		const today = new Date(currentDate);
+		today.setHours(0, 0, 0, 0);
+
+		return eventDate < today;
+	}
 </script>
 
 <div
@@ -46,10 +82,15 @@
 			class="absolute inset-0 h-full w-full object-cover object-center"
 		/>
 		<div
-			class="absolute top-3 left-3 flex items-center gap-2 rounded-full bg-[#00ACC9] px-3 py-1 text-sm font-semibold text-black"
+			class={`absolute top-3 left-3 flex items-center gap-2 rounded-full ${
+				isPreviousEvent({ day, month, year }) ? 'bg-red-500' : 'bg-[#00ACC9]'
+			} px-3 py-1 text-sm font-semibold text-black`}
 		>
-			<NewEvent />
-			<span class="text-sm font-semibold text-black md:text-lg">{typeEvent}</span>
+			<NewEventIcon />
+			<span class="text-sm font-semibold text-black md:text-lg"
+				>{isPreviousEvent({ day, month, year }) ? 'Evento Finalizado' : 'Próximo evento'}</span
+			>
+			
 		</div>
 		<div
 			class="absolute top-3 right-3 flex items-center justify-center gap-2 rounded-lg bg-black/70 px-3 py-2 text-white"
@@ -65,7 +106,13 @@
 		</div>
 	</div>
 	<div class="relative z-10 flex flex-col gap-2 px-6 pt-2 text-left">
+	<div class="flex items-center justify-between gap-2">
 		<h1 class="text-2xl font-bold sm:text-3xl lg:text-3xl">{title}</h1>
+		{#if galleryImagesSelected}
+
+			<Link class="rounded-lg bg-green-600 px-3 py-2 text-base text-white hover:bg-green-800 md:text-md" href="/{galleryImagesSelected}">VER FOTOS</Link>
+		{/if}
+	</div>
 
 		<p class="flex min-w-0 items-center gap-2">
 			<LocationIcon width={36} height={36} class="text-[#00ACC9]" />
