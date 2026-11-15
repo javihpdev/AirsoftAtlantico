@@ -78,6 +78,7 @@
 		<div class="flex items-center justify-center">
 			<div class="flex items-center justify-center gap-20 text-lg">
 				<Link href="/">INICIO</Link>
+				<Link href="/#upcomingEvents">EVENTOS</Link>
 				<!-- Desplegable para desktop -->
 				<div class="relative z-50">
 					<button
@@ -101,7 +102,6 @@
 						{/each}
 					</div>
 				</div>
-				<Link href="/#upcomingEvents">EVENTOS</Link>
 				<Link href="/#rules">REGLAS</Link>
 				<Link href="/#galleryImages">IMÁGENES</Link>
 				<Link href="/#influencers">INFLUENCERS</Link>
@@ -129,12 +129,12 @@
 			<Link href="/" class="block w-full py-2 hover:bg-gray-600">INICIO</Link>
 		</button>
 		<button onclick={closeMenu} class="w-full">
+			<Link href="/#upcomingEvents" class="block w-full py-2 hover:bg-gray-600">EVENTOS</Link>
+		</button>
+		<button onclick={closeMenu} class="w-full">
 			<Link href="/#gameModes" class="block w-full py-2 tracking-[2px] hover:bg-gray-600">
 				MODOS DE JUEGO
 			</Link>
-		</button>
-		<button onclick={closeMenu} class="w-full">
-			<Link href="/#upcomingEvents" class="block w-full py-2 hover:bg-gray-600">EVENTOS</Link>
 		</button>
 		<button onclick={closeMenu} class="w-full">
 			<Link href="/#rules" class="block w-full py-2 hover:bg-gray-600">REGLAS</Link>

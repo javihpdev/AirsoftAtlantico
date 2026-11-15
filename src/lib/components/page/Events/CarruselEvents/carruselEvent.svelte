@@ -58,7 +58,7 @@
 		onclick={showPrevious}
 		disabled={activeIndex === 0}
 		aria-label="Ver evento anterior"
-		class="pointer-events-none hidden md:flex absolute top-1/2 left-0 z-20 -translate-y-1/2 rounded-full bg-[#00ACC9] p-3 text-white opacity-0 shadow-lg transition hover:bg-[#007FAA] focus:pointer-events-auto focus:opacity-100 disabled:cursor-not-allowed disabled:opacity-40 sm:pointer-events-auto sm:opacity-100"
+		class="pointer-events-none absolute top-1/2 left-0 z-20 hidden -translate-y-1/2 rounded-full bg-[#00ACC9] p-3 text-white opacity-0 shadow-lg transition hover:bg-[#007FAA] focus:pointer-events-auto focus:opacity-100 disabled:cursor-not-allowed disabled:opacity-40 sm:pointer-events-auto sm:opacity-100 md:flex"
 	>
 		<svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6" fill="none">
 			<path
@@ -94,7 +94,7 @@
 		onclick={showNext}
 		disabled={activeIndex >= events.length - 1}
 		aria-label="Ver siguiente evento"
-		class="pointer-events-none hidden md:flex absolute top-1/2 right-0 z-20 -translate-y-1/2 rounded-full bg-[#00ACC9] p-3 text-white opacity-0 shadow-lg transition hover:bg-[#007FAA] focus:pointer-events-auto focus:opacity-100 disabled:cursor-not-allowed disabled:opacity-40 sm:pointer-events-auto sm:opacity-100"
+		class="pointer-events-none absolute top-1/2 right-0 z-20 hidden -translate-y-1/2 rounded-full bg-[#00ACC9] p-3 text-white opacity-0 shadow-lg transition hover:bg-[#007FAA] focus:pointer-events-auto focus:opacity-100 disabled:cursor-not-allowed disabled:opacity-40 sm:pointer-events-auto sm:opacity-100 md:flex"
 	>
 		<svg aria-hidden="true" viewBox="0 0 24 24" class="h-6 w-6" fill="none">
 			<path
@@ -106,22 +106,9 @@
 			/>
 		</svg>
 	</button>
-	
 </div>
 
-<p class="-mt-4 flex items-center justify-center gap-2 pb-4 text-sm text-white sm:hidden">
-	<svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5 shrink-0" fill="none">
-		<path
-			d="M7 8 3 12l4 4M3 12h18m-4-4 4 4-4 4"
-			stroke="currentColor"
-			stroke-width="1.8"
-			stroke-linecap="round"
-			stroke-linejoin="round"
-		/>
-	</svg>
-	<span class="text-3xl text-black">Desliza para ver más eventos</span>
-</p>
-
+<span class="text-2xl text-black">Desliza para ver más eventos</span>
 
 <style>
 	.event-slide {
