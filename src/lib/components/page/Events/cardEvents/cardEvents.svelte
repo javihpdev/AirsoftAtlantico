@@ -81,51 +81,58 @@
 			alt="Imagen del evento"
 			class="absolute inset-0 h-full w-full object-cover object-center"
 		/>
-		<div
-			class={`absolute top-3 left-3 flex items-center gap-2 rounded-full ${
-				isPreviousEvent({ day, month, year }) ? 'bg-red-500' : 'bg-[#00ACC9]'
-			} px-3 py-1 text-sm font-semibold text-black`}
-		>
-			<NewEventIcon />
-			<span class="text-sm font-semibold text-black md:text-lg"
-				>{isPreviousEvent({ day, month, year }) ? 'Evento Finalizado' : 'Próximo evento'}</span
+		<div class="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2">
+			<div
+				class={`flex max-w-full items-center gap-2 rounded-full ${
+					isPreviousEvent({ day, month, year }) ? 'bg-red-500' : 'bg-[#00ACC9]'
+				} px-3 py-1 text-sm font-semibold text-black`}
 			>
-			
-		</div>
-		<div
-			class="absolute top-3 right-3 flex items-center justify-center gap-2 rounded-lg bg-black/70 px-3 py-2 text-white"
-		>
-			<span class="flex flex-col items-center gap-2">
-				<CalendarIcon width={36} height={36} class="text-[#00ACC9]" />
-				<span class="text-xl font-semibold text-[#00ACC9]">{month}</span>
-			</span>
-			<span class="flex flex-col items-center gap-2 font-bold">
-				<span class="text-3xl font-semibold">{day}</span>
-				<span class="text-lg font-semibold">{year}</span>
-			</span>
+				<NewEventIcon />
+				<span class="text-sm leading-tight font-semibold text-black md:text-lg"
+					>{isPreviousEvent({ day, month, year }) ? 'Evento Finalizado' : 'Próximo evento'}</span
+				>
+			</div>
+			<div
+				class="flex items-center justify-center gap-2 rounded-lg bg-black/70 px-3 py-2 text-white"
+			>
+				<span class="flex flex-col items-center gap-2">
+					<CalendarIcon width={36} height={36} class="text-[#00ACC9]" />
+					<span class="text-xl font-semibold text-[#00ACC9]">{month}</span>
+				</span>
+				<span class="flex flex-col items-center gap-2 font-bold">
+					<span class="text-3xl font-semibold">{day}</span>
+					<span class="text-lg font-semibold">{year}</span>
+				</span>
+			</div>
 		</div>
 	</div>
 	<div class="relative z-10 flex flex-col gap-2 px-6 pt-2 text-left">
-	<div class="flex items-center justify-between gap-2">
-		<h1 class="text-2xl font-bold sm:text-3xl lg:text-3xl">{title}</h1>
-		{#if galleryImagesSelected}
-
-			<Link class="rounded-lg bg-green-600 px-3 py-2 text-base text-white hover:bg-green-800 md:text-md" href="/{galleryImagesSelected}">VER FOTOS</Link>
-		{/if}
-	</div>
+		<div class="flex flex-wrap items-center justify-between gap-2">
+			<h1 class="min-w-0 flex-1 text-2xl font-bold break-words sm:text-3xl lg:text-3xl">
+				{title}
+			</h1>
+			{#if galleryImagesSelected}
+				<Link
+					class="md:text-md rounded-lg bg-green-600 px-3 py-2 text-base text-white hover:bg-green-800"
+					href="/{galleryImagesSelected}">VER FOTOS</Link
+				>
+			{/if}
+		</div>
 
 		<p class="flex min-w-0 items-center gap-2">
-			<LocationIcon width={36} height={36} class="text-[#00ACC9]" />
-			<span class="text-lg sm:text-xl">{location}</span>
+			<LocationIcon width={36} height={36} class="shrink-0 text-[#00ACC9]" />
+			<span class="min-w-0 text-lg break-words sm:text-xl">{location}</span>
 		</p>
 
-		<p class="text-lg">{description}</p>
+		<p class="text-lg break-words">{description}</p>
 	</div>
 	<div
-		class="relative z-10 mt-auto flex items-center px-4 pb-4 lg:absolute lg:right-0 lg:bottom-5 lg:left-0 lg:mt-0 lg:pb-0"
+		class="relative z-10 mt-auto flex flex-wrap items-center gap-y-2 px-4 pb-4 lg:absolute lg:right-0 lg:bottom-5 lg:left-0 lg:mt-0 lg:pb-0"
 	>
 		<IconGameMode width={36} height={36} class="shrink-0 text-[#00ACC9] lg:h-[60px] lg:w-[60px]" />
-		<p class="flex pl-2 text-lg lg:w-50 lg:flex-none">{gameMode}</p>
+		<p class="basis-40 pl-2 text-lg break-words lg:w-50 lg:flex-none">
+			{gameMode}
+		</p>
 		<a
 			href="https://wa.me/34674957386"
 			target="_blank"
