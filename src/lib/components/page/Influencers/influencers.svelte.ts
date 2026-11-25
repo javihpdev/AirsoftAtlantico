@@ -19,5 +19,13 @@ export let influencers = [
 		instagram: 'https://www.instagram.com/bison_squad/',
 		youtube: 'https://www.youtube.com/channel/UC4H_rskOR98xbvkDtIJJdWg',
 		ocupacion: 'Creador de contenido'
+	},
+
+	{
+		img: 'images/ripper.png',
+		title: 'Ripper',
+		instagram: 'https://www.instagram.com/_riipp3r_/',
+		ocupacion: 'Creador de contenido'
 	}
+
 ];

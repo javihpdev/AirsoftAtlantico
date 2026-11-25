@@ -4,7 +4,6 @@
 	import { influencers } from "./influencers.svelte.js";
 
 
-	let influencersShow = $state(3);
 
 	// funcion para establecer el volumen del video al 10% por defecto
 	function setVolume(event: Event) {
@@ -12,9 +11,7 @@
         video.volume = 0.1;
     }
 
-	function loadMore() {
-		influencersShow += 3;
-	}
+
 </script>
 
 <div class="flex flex-col w-full justify-center items-center scroll-mt-32 py-8 shadow-md"> 
@@ -22,7 +19,7 @@
 		<p class="mt-2 text-gray-600 max-w-[85%] text-center">Vídeos de las partidas en RAID, realizados por nuestro equipo y creadores de contenido invitados</p>
 
 	<div class="flex flex-wrap gap-20 p-5 justify-center items-center mt-10">
-		{#each influencers.slice(0, influencersShow) as influencer}
+		{#each influencers as influencer}
             <div class="flex w-80 flex-col overflow-hidden rounded-2xl bg-white shadow-lg transition-all duration-300 hover:shadow-2xl">
                 <!-- Video -->
                 <div class="h-96 overflow-hidden bg-gray-900">
@@ -38,7 +35,7 @@
                     </video>
                     {/if}
                     {#if influencer.img} 
-                    <img src="images/bisonLogo.jpg" alt="logo Bison"
+                    <img src={influencer.img} alt="Imagen de {influencer.title}"
                         class="h-full w-full object-cover"
                     />
                     {/if}
@@ -91,14 +88,4 @@
             </div>
         {/each}
 	</div>
-    {#if influencersShow < influencers.length}
-        <div class="col-span-full mt-4 flex justify-center">
-            <button
-                onclick={loadMore}
-                class="rounded-lg bg-[#00ACC9] hover:bg-gray-800 hover:scale-105 px-6 py-3 text-white transition-all duration-600 cursor-pointer"
-            >
-                Cargar más vídeos
-            </button>
-        </div>
-    {/if}
 </div>
