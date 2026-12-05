@@ -42,6 +42,8 @@
 			year: '2026',
 			location: 'EL SAUZAL',
 			img: '/images/events/advancewarfare.png',
+			galleryImagesSelected: '#galeria-advance-warfare',
+
 		},
 		
 	];
