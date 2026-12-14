@@ -108,9 +108,9 @@
 	</div>
 	<div class="relative z-10 flex flex-col gap-2 px-6 pt-2 text-left">
 		<div class="flex flex-wrap items-center justify-between gap-2">
-			<h1 class="min-w-0 flex-1 text-2xl font-bold break-words sm:text-3xl lg:text-3xl">
+			<h2 class="min-w-0 flex-1 text-2xl font-bold break-words sm:text-3xl lg:text-3xl">
 				{title}
-			</h1>
+			</h2>
 			{#if galleryImagesSelected}
 				<Link
 					class="md:text-md rounded-lg bg-green-600 px-3 py-2 text-base text-white hover:bg-green-800"
