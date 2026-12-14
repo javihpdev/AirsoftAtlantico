@@ -5,6 +5,7 @@
 	import MessageError from './MessageForm/MessageError.svelte';
 	import Email from '$lib/components/icons/Email.svelte';
 	import SpinCircleIcon from '$lib/components/icons/SpinCircleIcon.svelte';
+	import { onMount } from 'svelte';
 
 	let nombre = $state('');
 	let telefono = $state('');
@@ -18,6 +19,12 @@
 	let emailInvalid = $state(false);
 	let isLoading = $state(false);
 	let fieldNotCompleted = $state(false);
+	let website = $state('');
+	let formLoadedAt = $state(0);
+
+	onMount(() => {
+		formLoadedAt = Date.now();
+	});
 
 	let nombreError = $derived(fieldNotCompleted && !nombre);
 	let emailError = $derived(emailInvalid || (fieldNotCompleted && !email));
@@ -65,7 +72,9 @@
 					telefono,
 					email,
 					asunto,
-					mensaje
+					mensaje,
+					website,
+					formLoadedAt
 				})
 			});
 
@@ -98,7 +107,7 @@
 >
 	<img
 		src="/images/galleryImages/MiradorMazape/_14A1029.avif"
-		alt="foto Contacto"
+		alt="Jugadores de airsoft durante una partida de la asociación"
 		class="absolute bottom-0 left-0 min-h-full w-full min-w-full object-cover"
 	/>
 	<!-- div de fondo oscuro para oscurecer la imagen, si lo hago con opacidad se queda TODO opaco -->
@@ -127,6 +136,15 @@
 		</div>
 	</div>
 	<div class="relative flex w-full flex-col gap-2 md:w-150">
+		<input
+			type="text"
+			name="website"
+			bind:value={website}
+			tabindex="-1"
+			autocomplete="off"
+			aria-hidden="true"
+			class="absolute left-[-9999px]"
+		/>
 		<Input bind:value={nombre} type="text" placeholder="Nombre" class="rounded-t-lg" error={nombreError} />
 		{#if nombreError}
 			<FieldError message="El nombre es obligatorio." />

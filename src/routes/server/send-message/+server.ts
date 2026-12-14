@@ -7,6 +7,16 @@ import dns from 'dns';
 
 
 const resolveMx = promisify(dns.resolveMx);
+const submissions = new Map<string, number[]>();
+
+function escapeHtml(value: unknown): string {
+	return String(value)
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;')
+		.replace(/"/g, '&quot;')
+		.replace(/'/g, '&#039;');
+}
 
 async function verificarDominioEmail(email: string): Promise<boolean> {
     try {
@@ -18,13 +28,34 @@ async function verificarDominioEmail(email: string): Promise<boolean> {
     }
 }
 
-export const POST: RequestHandler = async ({ request }) => {
+export const POST: RequestHandler = async ({ request, getClientAddress }) => {
 	try {
-		const { nombre, email, asunto, mensaje } = await request.json();
+		const { nombre, telefono, email, asunto, mensaje, website, formLoadedAt } = await request.json();
+
+		if (website) {
+			return json({ success: false, error: 'Solicitud rechazada' }, { status: 400 });
+		}
+
+		if (typeof formLoadedAt !== 'number' || Date.now() - formLoadedAt < 3000) {
+			return json({ success: false, error: 'Espera unos segundos antes de enviar el mensaje' }, { status: 429 });
+		}
+
+		const clientIp = getClientAddress();
+		const now = Date.now();
+		const recent = (submissions.get(clientIp) ?? []).filter((timestamp) => now - timestamp < 60_000);
+		if (recent.length >= 5) {
+			submissions.set(clientIp, recent);
+			return json({ success: false, error: 'Demasiados mensajes. Inténtalo de nuevo en un minuto.' }, { status: 429 });
+		}
+		submissions.set(clientIp, [...recent, now]);
 
         if (!nombre || !email || !asunto || !mensaje) {
         return new Response(JSON.stringify({ error: "Faltan campos obligatorios" }), { status: 400 });
         }
+
+		if (String(nombre).length > 100 || String(asunto).length > 150 || String(mensaje).length > 3000) {
+			return json({ success: false, error: 'Un campo excede la longitud permitida' }, { status: 400 });
+		}
 
          // Verificar formato del email
        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -61,48 +92,20 @@ export const POST: RequestHandler = async ({ request }) => {
 			from: EMAIL_FROM,
 			to: EMAIL_FROM, // Enviar a ti mismo
 			replyTo: email, // Para poder responder al cliente
-			subject: `Nuevo mensaje de contacto: ${asunto}`,
+			subject: `Nuevo mensaje de contacto: ${escapeHtml(asunto)}`,
 			html: `
                 <h2>Nuevo mensaje de contacto</h2>
-                <p><strong>Nombre:</strong> ${nombre}</p>
-                <p><strong>Email:</strong> ${email}</p>
-                <p><strong>Asunto:</strong> ${asunto}</p>
+                <p><strong>Nombre:</strong> ${escapeHtml(nombre)}</p>
+                <p><strong>Teléfono:</strong> ${escapeHtml(telefono || 'No indicado')}</p>
+                <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+                <p><strong>Asunto:</strong> ${escapeHtml(asunto)}</p>
                 <p><strong>Mensaje:</strong></p>
-                <p>${mensaje}</p>
+                <p>${escapeHtml(mensaje).replace(/\n/g, '<br>')}</p>
             `
 		};
 
 		// Enviar el email
 		await transporter.sendMail(mailOptions);
-
-		const confirmationMessage = {
-			from: `"Asociación de Airsoft del Atlántico" <${EMAIL_FROM}>`,
-    to: email,
-    subject: '¡Confirmación de recepción del Mensaje!',
-    html: `
-    <div style="text-align: center; gap: 10px; max-width:480px;margin:32px auto;padding:24px 16px;background:#1e3a8a;border-radius:14px;font-family:Segoe UI,Arial,sans-serif;color:#e5e7eb;">
-        <h2 style="font-size:1.5rem;font-weight:700;margin-bottom:12px;color:#38bdf8;">
-            ¡Mensaje recibido!
-        </h2>
-        <p style="font-size:1rem;color:#fff;text-align:center;margin-bottom:16px;line-height:1.6;">
-            Hola <strong style="color:#fff;">${nombre}</strong>,<br>
-            Gracias por ponerte en contacto con nosotros.<br>
-            Hemos recibido tu mensaje y te responderemos con la mayor brevedad posible.<br>
-            Puedes seguir explorando la web o nuestro Instagram o responder a este correo si tienes alguna duda adicional.
-        </p>
-        <p style="margin:16px 0;">
-            <a href="https://www.airsoftatlantico.com/" target="_blank" style="background:#22223b;padding:8px 14px;border-radius:8px;color:#fff;text-decoration:none;font-weight:600;font-size:1rem;margin-right:8px;">Aso Airsoft Atlántico</a>
-            <a href="https://www.instagram.com/asoairatlan/" target="_blank" style="background:#2563eb;padding:8px 14px;border-radius:8px;color:#fff;text-decoration:none;font-weight:600;font-size:1rem;">Instagram</a>
-        </p>
-        <p style="font-size:0.97rem;color:#94a3b8;margin-top:16px;">
-            Saludos cordiales,<br>
-            <strong style="color:#fff;">El equipo de Asociación de Airsoft del Atlántico</strong>
-        </p>
-    </div>
-    `
-		};
-
-        await transporter.sendMail(confirmationMessage);
 
 		return json({ success: true, message: 'Mensaje enviado correctamente' });
 	} catch (error) {
