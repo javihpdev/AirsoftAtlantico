@@ -49,6 +49,7 @@
 		"@storybook/addon-docs": "^9.1.21",
 		"@storybook/addon-svelte-csf": "^5.1.6",
 		"@storybook/addon-vitest": "^9.1.21",
+		"@storybook/svelte": "9.1.21",
 		"@storybook/sveltekit": "^9.1.21",
 		"@sveltejs/adapter-node": "^5.5.8",
 		"@sveltejs/adapter-static": "^3.0.11",
