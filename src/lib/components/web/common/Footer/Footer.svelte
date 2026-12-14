@@ -25,6 +25,10 @@
             Aviso legal
         </a>
 
+        <a href="/CookiePolicy" class="text-gray-400 hover:text-white text-xl underline">
+            Política de cookies
+        </a>
+
     </div>
 
     <span class="bg-gray-200 md:w-0.5 md:h-50 w-full h-0.5 self-stretch"></span>
@@ -37,14 +41,14 @@
                 <img
                     src="/images/logoInstragram.png"
                     class="w-10 object-contain transition-all duration-700 hover:scale-110"
-                    alt="logo instagram"
+                    alt="Instagram de la Asociación de Airsoft del Atlántico"
                 />
             </a>
             <a href="https://wa.me/34674957386" target="_blank" rel="noopener noreferrer">
                 <img
                     src="/images/logoWhatsapp.png"
                     class="w-10 object-contain transition-all duration-700 hover:scale-110"
-                    alt="logo whatsapp"
+                    alt="WhatsApp de la Asociación de Airsoft del Atlántico"
                 />
             </a>
         </div>

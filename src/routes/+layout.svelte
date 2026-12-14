@@ -1,24 +1,31 @@
 <script lang="ts">
 	import Footer from '$lib/components/web/common/Footer/Footer.svelte';
 	import NavBar from '$lib/components/web/common/NavBar.svelte';
+	import CookieBanner from '$lib/components/web/common/CookieBanner.svelte';
 	import '../app.css';
-	import { dev } from '$app/environment';
-	import { injectAnalytics } from '@vercel/analytics/sveltekit';
-	injectAnalytics({ mode: dev ? 'development' : 'production' });
-
-	
 	let { children } = $props();
 </script>
 
 <svelte:head>
-    <meta name="description" content="Asociación de Airsoft del Atlántico">
-    <title>Asociación de Airsoft del Atlántico</title>
-    <link rel="icon" type="image/png" href="images/logo.png">
+	<meta name="description" content="Asociación de Airsoft del Atlántico: eventos, reglas, modalidades y comunidad de airsoft en Canarias." />
+	<meta name="robots" content="index, follow" />
+	<meta property="og:type" content="website" />
+	<meta property="og:locale" content="es_ES" />
+	<meta property="og:site_name" content="Asociación de Airsoft del Atlántico" />
+	<meta property="og:title" content="Asociación de Airsoft del Atlántico" />
+	<meta property="og:description" content="Descubre eventos, reglas y modalidades de la Asociación de Airsoft del Atlántico." />
+	<meta property="og:image" content="https://www.airsoftatlantico.com/images/logo.png" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="theme-color" content="#111827" />
+	<link rel="canonical" href="https://www.airsoftatlantico.com/" />
+	<link rel="icon" type="image/png" href="/favicon.svg" />
+	<link rel="apple-touch-icon" href="/images/logo.png" />
+	<title>Asociación de Airsoft del Atlántico | Eventos y reglas de airsoft</title>
 </svelte:head>
 
-
-	<NavBar/>
+<NavBar/>
 
 {@render children()}
 
-    <Footer/>
+<Footer/>
+<CookieBanner />

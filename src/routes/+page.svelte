@@ -31,13 +31,19 @@
 
 <svelte:window bind:scrollY />
 
+<svelte:head>
+	<title>Airsoft Atlántico | Asociación, eventos y reglas en Canarias</title>
+	<meta name="description" content="Conoce a la Asociación de Airsoft del Atlántico, próximos eventos, reglas de juego y comunidad de airsoft en Canarias." />
+	<meta property="og:url" content="https://www.airsoftatlantico.com/" />
+</svelte:head>
+
 <section class="flex h-full w-full flex-col max-w-full justify-center items-center">
     
     <!-- Hero con parallax -->
     <div class="w-full h-screen relative overflow-hidden bg-gray-900">
         <img
             src="/images/galleryImages/MiradorMazape/_M1A3364.avif"
-            alt="foto inicio"
+            alt="Campo de airsoft de la Asociación de Airsoft del Atlántico"
             fetchpriority="high"
             class="absolute top-1/2 left-1/2 min-w-full min-h-full object-cover"
             style="transform: translate(-50%, calc(-50% + {scrollY * 0.3}px))"

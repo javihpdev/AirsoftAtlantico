@@ -41,7 +41,7 @@
 			<img
 				class="h-full w-full object-cover"
 				src="/images/logo.png"
-				alt="logo"
+				alt="Logotipo de la Asociación de Airsoft del Atlántico"
 				width="60"
 				height="60"
 			/>
@@ -73,7 +73,7 @@
 	<!-- Barra en escritorio -->
 	<div class="hidden items-center justify-center gap-10 p-2 lg:flex">
 		<div class="flex items-center justify-center overflow-hidden rounded-full">
-			<img class="object-fill" src="/images/logo.png" alt="logo" width="85" height="85" />
+			<img class="object-fill" src="/images/logo.png" alt="Asociación de Airsoft del Atlántico" width="85" height="85" />
 		</div>
 		<div class="flex items-center justify-center">
 			<div class="flex items-center justify-center gap-20 text-lg">

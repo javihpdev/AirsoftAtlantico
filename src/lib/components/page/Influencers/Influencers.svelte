@@ -35,7 +35,7 @@
                     </video>
                     {/if}
                     {#if influencer.img} 
-                    <img src={influencer.img} alt="Imagen de {influencer.title}"
+                    <img src={influencer.img} alt="Retrato de {influencer.title}, influencer de airsoft"
                         class="h-full w-full object-cover"
                     />
                     {/if}
@@ -59,7 +59,7 @@
                         >
                             <img 
                                 src="images/logoInstragram.png" 
-                                alt="Instagram" 
+                                alt=""
                                 class="h-5 w-5"
                             >
                             Seguir
