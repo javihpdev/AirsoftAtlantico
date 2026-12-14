@@ -18,7 +18,7 @@
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="theme-color" content="#111827" />
 	<link rel="canonical" href="https://www.airsoftatlantico.com/" />
-	<link rel="icon" type="image/png" href="/favicon.svg" />
+	<link rel="icon" type="image/png" href="/images/logo.png" />
 	<link rel="apple-touch-icon" href="/images/logo.png" />
 	<title>Asociación de Airsoft del Atlántico | Eventos y reglas de airsoft</title>
 </svelte:head>
