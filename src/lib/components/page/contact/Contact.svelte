@@ -111,9 +111,9 @@
 		class="absolute bottom-0 left-0 min-h-full w-full min-w-full object-cover"
 	/>
 	<!-- div de fondo oscuro para oscurecer la imagen, si lo hago con opacidad se queda TODO opaco -->
-	<div class="absolute inset-0 w-full bg-black/20"></div>
+	<div class="absolute inset-0 w-full bg-black/50"></div>
 	<div class="relative flex w-200 max-w-full flex-col gap-5 text-white md:gap-10">
-		<h2 class="text-2xl">CONTÁCTANOS</h2>
+		<h2 class="text-3xl font-bold tracking-tight md:text-4xl">CONTÁCTANOS</h2>
 		<div class="flex flex-col gap-5">
 			<p class="text-2xl">Si tienes alguna pregunta, no dudes en ponerte en contacto con nosotros.</p>
 			<p>Si lo prefieres puedes contactarnos también por redes sociales.</p>
@@ -168,7 +168,7 @@
 			rows="7"
 			cols="50"
 			aria-invalid={mensajeInvalid}
-			class="rounded-b-lg bg-gray-800 p-2 text-xl text-white caret-white outline-none border {mensajeInvalid ? 'border-red-500' : 'border-transparent'}"
+			class="rounded-b-lg bg-black/50 backdrop-blur-md p-3 text-lg text-white placeholder:text-neutral-400 caret-white outline-none border {mensajeInvalid ? 'border-red-500' : 'border-transparent'}"
 		></textarea>
 		{#if mensajeInvalid}
 			<FieldError class="text-red-500 bg-slate-800 p-3 rounded-2" message="El mensaje es obligatorio." />
@@ -184,7 +184,7 @@
 		<FieldError class="text-red-500 bg-slate-800 p-3 rounded-2" message="Debes aceptar la Política de Privacidad para continuar." />
 	{/if}
 
-	<button onclick={sendMessage} type="submit" class="flex items-center justify-center gap-2 p-3 bg-[#00ACC9] transition-all duration-600 {isLoading? "w-70" :"w-50"} text-lg hover:scale-105 hover:bg-gray-800 text-white rounded-xl cursor-pointer text-center">
+	<button onclick={sendMessage} type="submit" class="btn-primary mt-2 self-start">
     {isLoading ? "Enviando Mensaje..." : "Enviar"}
 	{#if isLoading}
 	<SpinCircleIcon />

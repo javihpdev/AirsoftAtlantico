@@ -26,7 +26,7 @@
 
 {#if preference === null}
 	<aside
-		class="fixed bottom-4 left-1/2 z-[10000] flex w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2 flex-col gap-4 rounded-2xl bg-gray-900 p-5 text-white shadow-2xl md:flex-row md:items-center"
+		class="theme-dark fixed bottom-4 left-1/2 z-[10000] flex w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2 flex-col gap-4 rounded-2xl bg-gray-900 p-5 text-white shadow-2xl md:flex-row md:items-center"
 		aria-label="Configuración de cookies"
 	>
 		<p class="flex-1 text-sm leading-relaxed">

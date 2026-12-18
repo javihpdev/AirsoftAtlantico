@@ -29,33 +29,33 @@
 <svelte:window onkeydown={handleModalKeydown} />
 
 <div class="mx-auto flex w-full max-w-7xl flex-col px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-	<header class="mx-auto mb-12 max-w-2xl text-center sm:mb-16">
+	<header class="mb-12 sm:mb-16">
 		<p class="text-sm font-bold tracking-[0.3em] text-[#00ACC9] uppercase">Nuestros encuentros</p>
-		<h2 class="mt-3 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+		<h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
 			Galería de imágenes
 		</h2>
-		<p class="mx-auto mt-4 max-w-xl text-base text-gray-600 sm:text-lg">
+		<p class="mt-2 text-base text-neutral-400">
 			Revive las partidas y descubre los momentos de cada jornada.
 		</p>
 
-		<nav aria-label="Ir a una galería" class="mt-7 flex flex-wrap justify-center gap-3">
+		<nav aria-label="Ir a una galería" class="mt-7 flex flex-wrap gap-3">
 			<a
 				href="#galeria-mirador-mazape"
-				class="rounded-full border border-gray-200 px-5 py-2 text-sm font-semibold text-gray-700 transition hover:border-[#00ACC9] hover:text-[#008ba3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
+				class="rounded-full border border-white/10 px-5 py-2 text-sm font-semibold text-neutral-300 transition hover:border-[#00ACC9] hover:text-[#008ba3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
 			>
 				Mirador Mazape
 				<span class="ml-1 text-gray-400">({miradorImages.length})</span>
 			</a>
 			<a
 				href="#galeria-distrito"
-				class="rounded-full border border-gray-200 px-5 py-2 text-sm font-semibold text-gray-700 transition hover:border-[#00ACC9] hover:text-[#008ba3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
+				class="rounded-full border border-white/10 px-5 py-2 text-sm font-semibold text-neutral-300 transition hover:border-[#00ACC9] hover:text-[#008ba3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
 			>
 				Distrito
 				<span class="ml-1 text-gray-400">({distritoImages.length})</span>
 			</a>
 			<a
 				href="#galeria-advance-warfare"
-				class="rounded-full border border-gray-200 px-5 py-2 text-sm font-semibold text-gray-700 transition hover:border-[#00ACC9] hover:text-[#008ba3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
+				class="rounded-full border border-white/10 px-5 py-2 text-sm font-semibold text-neutral-300 transition hover:border-[#00ACC9] hover:text-[#008ba3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
 			>
 				Advance Warfare
 				<span class="ml-1 text-gray-400">({advanceWarfareImages.length})</span>
@@ -65,18 +65,18 @@
 
 	<section id="galeria-mirador-mazape" aria-labelledby="titulo-mirador-mazape" class="scroll-mt-24">
 		<div
-			class="mb-6 flex flex-col gap-3 border-b border-gray-200 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+			class="mb-6 flex flex-col gap-3 border-b border-white/10 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
 		>
 			<div>
 				<p class="text-xs font-bold tracking-[0.25em] text-[#00ACC9] uppercase">01 / Tenerife</p>
-				<h3 id="titulo-mirador-mazape" class="mt-1 text-2xl font-bold text-gray-900 sm:text-3xl">
+				<h3 id="titulo-mirador-mazape" class="mt-1 text-2xl font-bold text-white sm:text-3xl">
 					Mirador Mazape
 				</h3>
-				<p class="mt-1 text-sm text-gray-600 sm:text-base">
+				<p class="mt-1 text-sm text-neutral-400 sm:text-base">
 					Momentos de nuestras partidas en el mirador.
 				</p>
 			</div>
-			<p class="text-sm font-medium text-gray-500">
+			<p class="text-sm font-medium text-neutral-500">
 				{miradorImages.length}
 				{miradorImages.length === 1 ? 'fotografía' : 'fotografías'}
 			</p>
@@ -88,7 +88,7 @@
 					type="button"
 					onclick={() => openImage(photo, 'Mirador Mazape')}
 					aria-label="Ampliar foto {index + 1} de Mirador Mazape"
-					class="group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-xl bg-gray-100 shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00ACC9]"
+					class="group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-xl bg-neutral-900 shadow-sm ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00ACC9]"
 				>
 					<img
 						src={photo}
@@ -119,10 +119,10 @@
 								visibleMiradorImages + initialImages,
 								miradorImages.length
 							))}
-						class="rounded-full bg-gray-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#008ba3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
+						class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
 					>
 						Cargar más fotos
-						<span class="ml-1 text-gray-300"
+						<span class="ml-1 text-neutral-500"
 							>({miradorImages.length - visibleMiradorImages} restantes)</span
 						>
 					</button>
@@ -130,7 +130,7 @@
 					<button
 						type="button"
 						onclick={() => (visibleMiradorImages = initialImages)}
-						class="rounded-full border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 transition hover:border-gray-900 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
+						class="rounded-full border border-white/10 px-6 py-3 text-sm font-semibold text-neutral-300 transition hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
 					>
 						Mostrar menos
 					</button>
@@ -142,21 +142,21 @@
 	<section
 		id="galeria-distrito"
 		aria-labelledby="titulo-distrito"
-		class="mt-16 scroll-mt-24 border-t border-gray-200 pt-12 sm:mt-20 sm:pt-16"
+		class="mt-16 scroll-mt-24 border-t border-white/10 pt-12 sm:mt-20 sm:pt-16"
 	>
 		<div
-			class="mb-6 flex flex-col gap-3 border-b border-gray-200 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+			class="mb-6 flex flex-col gap-3 border-b border-white/10 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
 		>
 			<div>
 				<p class="text-xs font-bold tracking-[0.25em] text-[#00ACC9] uppercase">02 / Tenerife</p>
-				<h3 id="titulo-distrito" class="mt-1 text-2xl font-bold text-gray-900 sm:text-3xl">
+				<h3 id="titulo-distrito" class="mt-1 text-2xl font-bold text-white sm:text-3xl">
 					Distrito
 				</h3>
-				<p class="mt-1 text-sm text-gray-600 sm:text-base">
+				<p class="mt-1 text-sm text-neutral-400 sm:text-base">
 					La acción y los mejores momentos en Distrito.
 				</p>
 			</div>
-			<p class="text-sm font-medium text-gray-500">
+			<p class="text-sm font-medium text-neutral-500">
 				{distritoImages.length}
 				{distritoImages.length === 1 ? 'fotografía' : 'fotografías'}
 			</p>
@@ -168,7 +168,7 @@
 					type="button"
 					onclick={() => openImage(photo, 'Distrito')}
 					aria-label="Ampliar foto {index + 1} de Distrito"
-					class="group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-xl bg-gray-100 shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00ACC9]"
+					class="group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-xl bg-neutral-900 shadow-sm ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00ACC9]"
 				>
 					<img
 						src={photo}
@@ -199,10 +199,10 @@
 								visibleDistritoImages + initialImages,
 								distritoImages.length
 							))}
-						class="rounded-full bg-gray-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#008ba3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
+						class="rounded-full bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
 					>
 						Cargar más fotos
-						<span class="ml-1 text-gray-300"
+						<span class="ml-1 text-neutral-500"
 							>({distritoImages.length - visibleDistritoImages} restantes)</span
 						>
 					</button>
@@ -210,7 +210,7 @@
 					<button
 						type="button"
 						onclick={() => (visibleDistritoImages = initialImages)}
-						class="rounded-full border border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 transition hover:border-gray-900 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
+						class="rounded-full border border-white/10 px-6 py-3 text-sm font-semibold text-neutral-300 transition hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
 					>
 						Mostrar menos
 					</button>
@@ -222,21 +222,21 @@
 	<section
 		id="galeria-advance-warfare"
 		aria-labelledby="titulo-advance-warfare"
-		class="mt-16 scroll-mt-24 border-t border-gray-200 pt-12 sm:mt-20 sm:pt-16"
+		class="mt-16 scroll-mt-24 border-t border-white/10 pt-12 sm:mt-20 sm:pt-16"
 	>
 		<div
-			class="mb-6 flex flex-col gap-3 border-b border-gray-200 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+			class="mb-6 flex flex-col gap-3 border-b border-white/10 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
 		>
 			<div>
 				<p class="text-xs font-bold tracking-[0.25em] text-[#00ACC9] uppercase">03 / Tenerife</p>
-				<h3 id="titulo-advance-warfare" class="mt-1 text-2xl font-bold text-gray-900 sm:text-3xl">
+				<h3 id="titulo-advance-warfare" class="mt-1 text-2xl font-bold text-white sm:text-3xl">
 					ADVANCE WARFARE
 				</h3>
-				<p class="mt-1 text-sm text-gray-600 sm:text-base">
+				<p class="mt-1 text-sm text-neutral-400 sm:text-base">
 					La acción y los mejores momentos en ADVANCE WARFARE.
 				</p>
 			</div>
-			<p class="text-sm font-medium text-gray-500">
+			<p class="text-sm font-medium text-neutral-500">
 				{advanceWarfareImages.length}
 				{advanceWarfareImages.length === 1 ? 'fotografía' : 'fotografías'}
 			</p>
@@ -248,7 +248,7 @@
 					type="button"
 					onclick={() => openImage(photo, 'ADVANCE WARFARE')}
 					aria-label="Ampliar foto {index + 1} de ADVANCE WARFARE"
-					class="group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-xl bg-gray-100 shadow-sm ring-1 ring-black/5 transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00ACC9]"
+					class="group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-xl bg-neutral-900 shadow-sm ring-1 ring-white/10 transition duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00ACC9]"
 				>
 					<img
 						src={photo}
@@ -279,10 +279,10 @@
 								visibleAdvanceWarfareImages + initialImages,
 								advanceWarfareImages.length
 							))}
-						class="rounded-full cursor-pointer bg-gray-900 px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#008ba3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
+						class="rounded-full cursor-pointer bg-white px-6 py-3 text-sm font-semibold text-black transition hover:bg-neutral-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
 					>
 						Cargar más fotos
-						<span class="ml-1 text-gray-300"
+						<span class="ml-1 text-neutral-500"
 							>({advanceWarfareImages.length - visibleAdvanceWarfareImages} restantes)</span
 						>
 					</button>
@@ -290,7 +290,7 @@
 					<button
 						type="button"
 						onclick={() => (visibleAdvanceWarfareImages = initialImages)}
-						class="rounded-full border cursor-pointer border-gray-300 px-6 py-3 text-sm font-semibold text-gray-700 transition hover:border-gray-900 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
+						class="rounded-full border cursor-pointer border-white/10 px-6 py-3 text-sm font-semibold text-neutral-300 transition hover:border-white hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
 					>
 						Mostrar menos
 					</button>

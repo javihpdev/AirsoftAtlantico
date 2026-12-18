@@ -7,7 +7,7 @@ describe('/+page.svelte', () => {
 	it('should render the upcoming events heading', async () => {
 		render(Page);
 
-		const heading = page.getByRole('heading', { level: 1, name: 'PRÓXIMOS EVENTOS' });
+		const heading = page.getByRole('heading', { level: 2, name: 'PRÓXIMOS EVENTOS' });
 		await expect.element(heading).toBeInTheDocument();
 	});
 });

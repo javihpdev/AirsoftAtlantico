@@ -48,20 +48,28 @@
             class="absolute top-1/2 left-1/2 min-w-full min-h-full object-cover"
             style="transform: translate(-50%, calc(-50% + {scrollY * 0.3}px))"
         />
-        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/60" style="z-index:1"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/30" style="z-index:1"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent" style="z-index:1"></div>
         <div
-            class="absolute inset-0 flex flex-col md:justify-center items-center px-4 mt-20 text-center"
-            style="opacity: {Math.max(0, 1 - scrollY / 400)}; z-index: 2"
+            class="absolute inset-x-0 bottom-24 mx-auto flex max-w-7xl flex-col items-start gap-5 px-6 md:bottom-32"
+            style="opacity: {Math.max(0, 1 - scrollY / 500)}; z-index: 2"
         >
-            <p class="text-white text-[2rem] md:-mt-50 md:text-[3.5rem] lg:text-[5rem] drop-shadow-2xl tracking-[3px] leading-tight font-bold">
-                ASOCIACIÓN DE AIRSOFT<br/><span class="text-[#00ACC9]">DEL ATLÁNTICO</span>
+            <span class="text-sm font-semibold tracking-[0.3em] text-white/80 uppercase">Airsoft en Tenerife</span>
+            <h1 class="text-[2.5rem] leading-[1.05] font-bold tracking-tight text-white md:text-[4rem] lg:text-[5.5rem]">
+                Asociación de Airsoft<br/><span class="text-[#00ACC9]">del Atlántico</span>
+            </h1>
+            <p class="max-w-xl text-lg text-neutral-300 md:text-xl">
+                Partidas legales y seguras por toda la isla. Elige evento, reserva tu plaza y únete.
             </p>
+            <div class="flex flex-wrap gap-3">
+                <a href="#upcomingEvents" class="btn-primary">Ver próximos eventos</a>
+                <a href="#contact" class="btn-secondary">Contactar</a>
+            </div>
         </div>
         <div
-            class="absolute bottom-40 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-white"
+            class="absolute bottom-8 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-white md:flex"
             style="opacity: {Math.max(0, 1 - scrollY / 250)}; z-index: 2"
         >
-            <span class="text-xs tracking-widest uppercase opacity-90">Descubre más</span>
             <ArrowDown />
         </div>
     </div>
@@ -95,32 +103,37 @@
         <Events/>
     </section>
 
+    <!-- seccion de eventos pasados -->
+    <section id="pastEvents" class="flex w-full justify-center items-center scroll-mt-32">
+        <Events past />
+    </section>
+
     <!-- seccion de los modos de juego -->
     <section id="gameModes" class="flex w-full justify-center items-center scroll-mt-32">
         <GameModes/>
     </section>
 
     <!-- seccion de reglas -->
-    <section id="rules" class="flex flex-col w-full max-w-full justify-center items-center scroll-mt-32 pt-12">
-    <h2 class="text-4xl font-bold max-w-[85%] text-center">REGLAS</h2>
-		<p class="mt-2 text-gray-600 max-w-[85%] text-center">Reglas de Seguridad, Réplicas, Distancias y Notas de Interés</p>
-    <div class="bg-gradient-to-r from-gray-50 to-cyan-200 shadow-2xl rounded-2xl my-8 text-lg text-gray-900 text-center transition-transform duration-300 hover:shadow-cyan-400/40 max-w-[90%]">
+    <section id="rules" class="mx-auto flex w-full max-w-7xl flex-col items-center text-center px-6 pt-12 scroll-mt-32">
+        <h2 class="text-3xl font-bold tracking-tight md:text-4xl">Reglas</h2>
+		<p class="mt-2 text-neutral-400">Reglas de Seguridad, Réplicas, Distancias y Notas de Interés</p>
+    <div class="my-8 w-full rounded-3xl bg-neutral-900 text-lg text-center ring-1 ring-white/10">
             <Rules/>
         </div>
     </section>
     <!-- NOTE: separador provisional mirar si queda bien cuando esten los modos de juego-->
     <!-- <span class="flex w-300 max-w-[90%] h-0.5 bg-gray-700"></span> -->
     <!-- seccion de imagenes varias que van apareciendo -->
-    <section id="galleryImages" class="scroll-mt-32">
+    <section id="galleryImages" class="w-full scroll-mt-32">
         <GalleryImages/>
     </section>
 
-    <section id="influencers" class="scroll-mt-32">
+    <section id="influencers" class="w-full scroll-mt-32">
         <Influencers />
     </section>
 
     <!-- seccion de nosotros-->
-    <section id="aboutUs" class="scroll-mt-32">
+    <section id="aboutUs" class="w-full scroll-mt-32">
         <AboutUs/>
     </section>
 
@@ -133,7 +146,7 @@
 {#if showScrollButton()}
     <button
         onclick={scrollToTop}
-        class="fixed md:bottom-20 md:right-10 bottom-20 right-2 z-1000 bg-[#00ACC9] hover:bg-gray-800 text-white p-4 rounded-full shadow-lg transition-all duration-300 hover:scale-110"
+        class="fixed md:bottom-20 md:right-10 bottom-20 right-2 z-1000 bg-white/15 backdrop-blur-md hover:bg-white/25 text-white p-4 rounded-full shadow-lg transition-all duration-300 hover:scale-110"
         aria-label="Volver arriba"
     >
        <ArrowUpIcon />

@@ -18,5 +18,5 @@
     bind:value={value}
     placeholder={placeholder}
     aria-invalid={error}
-    class="text-xl p-3 text-white bg-gray-800 caret-white outline-none border {error ? 'border-red-500' : 'border-transparent'} {addClass}"
+    class="text-lg p-3 text-white bg-black/50 backdrop-blur-md placeholder:text-neutral-400 caret-white outline-none border {error ? 'border-red-500' : 'border-transparent'} {addClass}"
 />

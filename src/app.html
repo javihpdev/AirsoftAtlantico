@@ -3,6 +3,12 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<script>
+			// Aplica el tema guardado antes de pintar, para que no parpadee
+			try {
+				if (localStorage.getItem('theme') === 'light') document.documentElement.classList.add('light');
+			} catch {}
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">

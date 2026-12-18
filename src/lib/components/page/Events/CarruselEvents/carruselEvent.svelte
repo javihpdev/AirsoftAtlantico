@@ -108,7 +108,7 @@
 	</button>
 </div>
 
-<span class="text-2xl text-black">Desliza para ver más eventos</span>
+<span class="text-2xl text-neutral-400">Desliza para ver más eventos</span>
 
 <style>
 	.event-slide {

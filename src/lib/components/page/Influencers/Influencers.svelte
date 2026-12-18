@@ -14,13 +14,13 @@
 
 </script>
 
-<div class="flex flex-col w-full justify-center items-center scroll-mt-32 py-8 shadow-md"> 
-	<h2 class="text-4xl font-bold max-w-[85%] text-center">INFLUENCERS</h2>
-		<p class="mt-2 text-gray-600 max-w-[85%] text-center">Vídeos de las partidas en RAID, realizados por nuestro equipo y creadores de contenido invitados</p>
+<div class="mx-auto flex w-full max-w-7xl flex-col px-6 py-12">
+	<h2 class="text-3xl font-bold tracking-tight md:text-4xl">Influencers</h2>
+	<p class="mt-2 text-neutral-400">Vídeos de las partidas en RAID, realizados por nuestro equipo y creadores de contenido invitados</p>
 
-	<div class="flex flex-wrap gap-20 p-5 justify-center items-center mt-10">
+	<div class="rail mt-8">
 		{#each influencers as influencer}
-            <div class="flex w-80 flex-col overflow-hidden rounded-2xl bg-white shadow-lg transition-all duration-300 hover:shadow-2xl">
+            <div class="flex w-72 flex-col overflow-hidden rounded-2xl bg-neutral-900 ring-1 ring-white/10 transition duration-300 hover:scale-[1.02] md:w-80">
                 <!-- Video -->
                 <div class="h-96 overflow-hidden bg-gray-900">
                     {#if influencer.src} 
@@ -43,10 +43,10 @@
                 </div>
 
                 <!-- Info card debajo del video -->
-                <div class="flex flex-col items-center justify-between bg-gradient-to-r from-gray-50 to-gray-100 gap-4 px-6 py-4">
+                <div class="flex flex-col items-center justify-between gap-4 px-6 py-4">
                     <div>
-                        <h3 class="text-xl font-bold text-gray-900">{influencer.title}</h3>
-                        <p class="text-sm text-gray-500">{influencer.ocupacion}</p>
+                        <h3 class="text-xl font-bold text-white">{influencer.title}</h3>
+                        <p class="text-sm text-neutral-500">{influencer.ocupacion}</p>
                     </div>
                     <div class="flex gap-4">
                     {#if influencer.instagram}
