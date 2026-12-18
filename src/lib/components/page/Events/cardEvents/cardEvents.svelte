@@ -4,6 +4,7 @@
 	import CalendarIcon from '../../../icons/Calendar.svelte';
 	import LocationIcon from '../../../icons/Location.svelte';
 	import type { Component } from 'svelte';
+	import { isPastEvent } from "../eventsData.js";
 	type Props = {
 		title?: string;
 		description?: string;
@@ -30,44 +31,11 @@
 		galleryImagesSelected
 	}: Props = $props();
 
-	let currentDate = new Date();
-
-	function isPreviousEvent({
-		day,
-		month,
-		year
-	}: {
-		day?: string;
-		month?: string;
-		year?: string;
-	}): boolean {
-		const months = [
-			'JAN',
-			'FEB',
-			'MAR',
-			'APR',
-			'MAY',
-			'JUN',
-			'JUL',
-			'AUG',
-			'SEP',
-			'OCT',
-			'NOV',
-			'DEC'
-		];
-		const monthIndex = months.indexOf(month?.toUpperCase() ?? '');
-		if (monthIndex === -1 || !day || !year) return false;
-
-		const eventDate = new Date(Number(year), monthIndex, Number(day));
-		const today = new Date(currentDate);
-		today.setHours(0, 0, 0, 0);
-
-		return eventDate < today;
-	}
+	const isPast = $derived(isPastEvent({ day, month, year }));
 </script>
 
 <div
-	class="relative isolate flex w-full max-w-md flex-col gap-4 rounded-xl text-white shadow-lg lg:h-120"
+	class="theme-dark relative isolate flex w-full max-w-md flex-col gap-4 rounded-xl text-white shadow-lg lg:h-120"
 >
 	<img
 		src="/images/events/fondoEvent.png"
@@ -84,12 +52,12 @@
 		<div class="absolute inset-x-3 top-3 flex flex-wrap items-start justify-between gap-2">
 			<div
 				class={`flex max-w-full items-center gap-2 rounded-full ${
-					isPreviousEvent({ day, month, year }) ? 'bg-red-500' : 'bg-[#00ACC9]'
+					isPast ? 'bg-red-500' : 'bg-[#00ACC9]'
 				} px-3 py-1 text-sm font-semibold text-black`}
 			>
 				<NewEventIcon />
 				<span class="text-sm leading-tight font-semibold text-black md:text-lg"
-					>{isPreviousEvent({ day, month, year }) ? 'Evento Finalizado' : 'Próximo evento'}</span
+					>{isPast ? 'Evento Finalizado' : 'Próximo evento'}</span
 				>
 			</div>
 			<div
@@ -133,6 +101,7 @@
 		<p class="basis-40 pl-2 text-lg break-words lg:w-50 lg:flex-none">
 			{gameMode}
 		</p>
+		{#if !isPast}
 		<a
 			href="https://wa.me/34674957386"
 			target="_blank"
@@ -140,5 +109,6 @@
 		>
 			Reservar Plaza
 		</a>
+		{/if}
 	</div>
 </div>
