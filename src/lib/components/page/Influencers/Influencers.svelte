@@ -14,13 +14,13 @@
 
 </script>
 
-<div class="mx-auto flex w-full max-w-7xl flex-col px-6 py-12">
+<div class="mx-auto flex w-full max-w-7xl flex-col px-6 py-12 text-center md:text-left">
 	<h2 class="text-3xl font-bold tracking-tight md:text-4xl">Influencers</h2>
 	<p class="mt-2 text-neutral-400">Vídeos de las partidas en RAID, realizados por nuestro equipo y creadores de contenido invitados</p>
 
-	<div class="rail mt-8">
+	<div class="mt-8 flex flex-wrap justify-center gap-6">
 		{#each influencers as influencer}
-            <div class="flex w-72 flex-col overflow-hidden rounded-2xl bg-neutral-900 ring-1 ring-white/10 transition duration-300 hover:scale-[1.02] md:w-80">
+            <div class="flex w-72 flex-col overflow-hidden rounded-2xl bg-neutral-900 ring-1 ring-white/10 transition duration-300 hover:scale-[1.02]">
                 <!-- Video -->
                 <div class="h-96 overflow-hidden bg-gray-900">
                     {#if influencer.src} 

@@ -112,7 +112,7 @@
 	/>
 	<!-- div de fondo oscuro para oscurecer la imagen, si lo hago con opacidad se queda TODO opaco -->
 	<div class="absolute inset-0 w-full bg-black/50"></div>
-	<div class="relative flex w-200 max-w-full flex-col gap-5 text-white md:gap-10">
+	<div class="relative flex w-200 max-w-full flex-col items-center gap-5 text-center text-white md:items-start md:gap-10 md:text-left">
 		<h2 class="text-3xl font-bold tracking-tight md:text-4xl">CONTÁCTANOS</h2>
 		<div class="flex flex-col gap-5">
 			<p class="text-2xl">Si tienes alguna pregunta, no dudes en ponerte en contacto con nosotros.</p>
@@ -184,7 +184,7 @@
 		<FieldError class="text-red-500 bg-slate-800 p-3 rounded-2" message="Debes aceptar la Política de Privacidad para continuar." />
 	{/if}
 
-	<button onclick={sendMessage} type="submit" class="btn-primary mt-2 self-start">
+	<button onclick={sendMessage} type="submit" class="btn-primary mt-2 self-center md:self-start">
     {isLoading ? "Enviando Mensaje..." : "Enviar"}
 	{#if isLoading}
 	<SpinCircleIcon />

@@ -15,16 +15,16 @@
 </script>
 
 <div class="mx-auto w-full max-w-7xl px-6 py-10">
-	<header class="mb-8">
+	<header class="mb-8 text-center md:text-left">
 		<h2 class="text-3xl font-bold tracking-tight md:text-4xl">MODOS DE JUEGO</h2>
 		<p class="mt-2 text-neutral-400">Reglas de juego, objetivos y formato de las partidas en nuestro campo.</p>
 	</header>
 
-	<div class="flex w-full flex-wrap items-start gap-6">
+	<div class="flex w-full flex-wrap items-start justify-center gap-6 md:justify-start">
 		{#each modes as mode}
 			<article
 				id={mode.id}
-				class={`scroll-mt-32 rounded-2xl border border-white/10 p-6 ${mode.color} w-full max-w-[600px] min-w-[320px] flex-grow-0 shadow-sm transition-shadow duration-300 hover:shadow-lg sm:w-[48%] lg:w-[48%]`}
+				class={`scroll-mt-32 rounded-2xl border border-white/10 p-6 ${mode.color} w-full max-w-[600px] min-w-0 flex-grow-0 shadow-sm transition-shadow duration-300 hover:shadow-lg sm:w-[48%] lg:w-[48%]`}
 			>
 				<div class="flex items-start gap-4">
 					<!-- Icono sencillo -->
@@ -89,7 +89,7 @@
 		{/each}
 	</div>
 
-	<div class="mt-10">
+	<div class="mt-10 text-center md:text-left">
 		<p class="text-sm text-neutral-500">
 			Si quieres que añadamos más modos o reglas específicas, dínoslo en el apartado de 
 			<a

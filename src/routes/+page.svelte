@@ -40,7 +40,8 @@
 <section class="flex h-full w-full flex-col max-w-full justify-center items-center">
     
     <!-- Hero con parallax -->
-    <div class="w-full h-screen relative overflow-hidden bg-gray-900">
+    <!-- theme-dark: la foto y su texto se ven igual en modo claro; solo el fundido final sigue al fondo de la página -->
+    <div class="theme-dark w-full h-screen relative overflow-hidden bg-gray-400">
         <img
             src="/images/galleryImages/MiradorMazape/_M1A3364.avif"
             alt="Campo de airsoft de la Asociación de Airsoft del Atlántico"
@@ -48,10 +49,11 @@
             class="absolute top-1/2 left-1/2 min-w-full min-h-full object-cover"
             style="transform: translate(-50%, calc(-50% + {scrollY * 0.3}px))"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/30" style="z-index:1"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/30" style="z-index:1"></div>
+        <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-(--page-bg) to-transparent" style="z-index:1"></div>
         <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/20 to-transparent" style="z-index:1"></div>
         <div
-            class="absolute inset-x-0 bottom-24 mx-auto flex max-w-7xl flex-col items-start gap-5 px-6 md:bottom-32"
+            class="absolute inset-x-0 bottom-24 mx-auto flex max-w-7xl flex-col items-center gap-5 px-6 text-center md:bottom-32 md:items-start md:text-left"
             style="opacity: {Math.max(0, 1 - scrollY / 500)}; z-index: 2"
         >
             <span class="text-sm font-semibold tracking-[0.3em] text-white/80 uppercase">Airsoft en Tenerife</span>
@@ -61,7 +63,7 @@
             <p class="max-w-xl text-lg text-neutral-300 md:text-xl">
                 Partidas legales y seguras por toda la isla. Elige evento, reserva tu plaza y únete.
             </p>
-            <div class="flex flex-wrap gap-3">
+            <div class="flex flex-wrap justify-center gap-3 md:justify-start">
                 <a href="#upcomingEvents" class="btn-primary">Ver próximos eventos</a>
                 <a href="#contact" class="btn-secondary">Contactar</a>
             </div>

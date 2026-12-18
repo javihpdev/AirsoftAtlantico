@@ -12,12 +12,14 @@ html {
 
 html {
   color-scheme: dark;
+  --page-bg: #000; /* fondo real de la página; .theme-dark no lo cambia */
 }
 
 /* Modo claro: invierte blanco/negro y la escala neutral, así todas las clases cambian solas.
    .theme-dark devuelve los colores oscuros a lo que debe verse siempre oscuro (tarjetas sobre foto, avisos). */
 html.light {
   color-scheme: light;
+  --page-bg: #fff;
   --color-white: #000;
   --color-black: #fff;
   --color-neutral-50: oklch(14.5% 0 none);
@@ -62,15 +64,6 @@ body {
 
 @utility btn-secondary {
   @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-white/15 px-6 py-3 font-semibold text-white backdrop-blur-md transition hover:bg-white/25;
-}
-
-/* Fila horizontal con desplazamiento por tarjetas */
-@utility rail {
-  @apply flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth pb-6;
-  scrollbar-width: none;
-  & > * {
-    @apply shrink-0 snap-start;
-  }
 }
 
 /* Importar la fuente personalizada desde Google Fonts */

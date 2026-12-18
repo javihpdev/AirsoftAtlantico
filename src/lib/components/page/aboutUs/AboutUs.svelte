@@ -15,7 +15,7 @@
 </script>
 
 <div class="w-full mb-5 px-6 py-12">
-	<div class="mx-auto max-w-7xl">
+	<div class="mx-auto max-w-7xl text-center md:text-left">
 		<h2 class="text-3xl font-bold tracking-tight md:text-4xl">SOBRE NOSOTROS</h2>
 		<p class="mt-2 mb-10 text-neutral-400">Asociación de Airsoft del Atlántico</p>
 

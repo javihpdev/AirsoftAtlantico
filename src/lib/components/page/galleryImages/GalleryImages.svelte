@@ -29,7 +29,7 @@
 <svelte:window onkeydown={handleModalKeydown} />
 
 <div class="mx-auto flex w-full max-w-7xl flex-col px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
-	<header class="mb-12 sm:mb-16">
+	<header class="mb-12 text-center sm:mb-16 md:text-left">
 		<p class="text-sm font-bold tracking-[0.3em] text-[#00ACC9] uppercase">Nuestros encuentros</p>
 		<h2 class="mt-3 text-3xl font-bold tracking-tight text-white sm:text-4xl">
 			Galería de imágenes
@@ -38,7 +38,7 @@
 			Revive las partidas y descubre los momentos de cada jornada.
 		</p>
 
-		<nav aria-label="Ir a una galería" class="mt-7 flex flex-wrap gap-3">
+		<nav aria-label="Ir a una galería" class="mt-7 flex flex-wrap justify-center gap-3 md:justify-start">
 			<a
 				href="#galeria-mirador-mazape"
 				class="rounded-full border border-white/10 px-5 py-2 text-sm font-semibold text-neutral-300 transition hover:border-[#00ACC9] hover:text-[#008ba3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00ACC9]"
@@ -65,7 +65,7 @@
 
 	<section id="galeria-mirador-mazape" aria-labelledby="titulo-mirador-mazape" class="scroll-mt-24">
 		<div
-			class="mb-6 flex flex-col gap-3 border-b border-white/10 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+			class="mb-6 flex flex-col items-center gap-3 text-center sm:text-left border-b border-white/10 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
 		>
 			<div>
 				<p class="text-xs font-bold tracking-[0.25em] text-[#00ACC9] uppercase">01 / Tenerife</p>
@@ -145,7 +145,7 @@
 		class="mt-16 scroll-mt-24 border-t border-white/10 pt-12 sm:mt-20 sm:pt-16"
 	>
 		<div
-			class="mb-6 flex flex-col gap-3 border-b border-white/10 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+			class="mb-6 flex flex-col items-center gap-3 text-center sm:text-left border-b border-white/10 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
 		>
 			<div>
 				<p class="text-xs font-bold tracking-[0.25em] text-[#00ACC9] uppercase">02 / Tenerife</p>
@@ -225,7 +225,7 @@
 		class="mt-16 scroll-mt-24 border-t border-white/10 pt-12 sm:mt-20 sm:pt-16"
 	>
 		<div
-			class="mb-6 flex flex-col gap-3 border-b border-white/10 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
+			class="mb-6 flex flex-col items-center gap-3 text-center sm:text-left border-b border-white/10 pb-5 sm:mb-8 sm:flex-row sm:items-end sm:justify-between"
 		>
 			<div>
 				<p class="text-xs font-bold tracking-[0.25em] text-[#00ACC9] uppercase">03 / Tenerife</p>
