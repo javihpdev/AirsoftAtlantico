@@ -2,6 +2,7 @@
 	import Footer from '$lib/components/web/common/Footer/Footer.svelte';
 	import NavBar from '$lib/components/web/common/NavBar.svelte';
 	import CookieBanner from '$lib/components/web/common/CookieBanner.svelte';
+	import ChatBot from '$lib/components/web/common/ChatBot.svelte';
 	import '../app.css';
 	let { children } = $props();
 </script>
@@ -29,3 +30,4 @@
 
 <Footer/>
 <CookieBanner />
+<ChatBot />
